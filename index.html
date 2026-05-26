@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ôn thi Luật sư Việt Nam</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Bỏ qua điều hướng</a>
+    <header class="app-header">
+      <a class="brand" href="#top" aria-label="Về đầu trang">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 3v18M6 7h12M8 7l-4 7h8L8 7Zm8 0-4 7h8l-4-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>
+          <strong>Ôn thi Luật sư</strong>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="Chế độ học">
+        <button class="nav-tab active" data-view="read" type="button">Nội dung</button>
+        <button class="nav-tab" data-view="flashcards" type="button">Flashcard</button>
+        <button class="nav-tab" data-view="quiz" type="button">Trắc nghiệm</button>
+        <button class="nav-tab" data-view="notes" type="button">Note</button>
+      </nav>
+    </header>
+
+    <main id="top" class="layout">
+      <aside class="sidebar" aria-label="Bộ lọc và mục lục">
+        <section class="panel compact">
+          <label class="field">
+            <span>Tìm kiếm toàn văn</span>
+            <input id="searchInput" type="search" placeholder="Ví dụ: xung đột lợi ích, 2/3, phí..." autocomplete="off" />
+          </label>
+          <div class="field">
+            <span>Tài liệu</span>
+            <details class="doc-dropdown" id="documentDropdown">
+              <summary id="documentDropdownLabel">Tất cả tài liệu</summary>
+              <div class="doc-dropdown-menu" id="documentFilter"></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Mục lục</h2>
+            <span id="tocCount">0 mục</span>
+          </div>
+          <div id="tocList" class="toc-list"></div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="view active" id="readView">
+          <div id="documentList" class="document-list"></div>
+        </section>
+
+        <section class="view" id="flashcardsView">
+          <div class="study-shell panel">
+            <div class="study-head">
+              <div>
+                <p class="kicker">Flashcard</p>
+                <h2 id="flashcardCounter">0/0</h2>
+              </div>
+              <div class="study-actions">
+                <button class="text-button" id="shuffleCards" type="button">Xáo thẻ</button>
+                <button class="text-button" id="markKnown" type="button">Đã nhớ</button>
+              </div>
+            </div>
+            <article class="flashcard-box" id="flashcardBox" tabindex="0">
+              <p id="flashcardCategory" class="pill"></p>
+              <h3 id="flashcardFront"></h3>
+              <div id="flashcardBack" class="answer-box"></div>
+              <p id="flashcardSource" class="source-line"></p>
+            </article>
+            <div class="study-actions bottom">
+              <button class="secondary-button" id="prevCard" type="button">Trước</button>
+              <button class="primary-button" id="toggleCard" type="button">Xem đáp án</button>
+              <button class="secondary-button" id="nextCard" type="button">Tiếp</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="quizView">
+          <div class="study-shell panel">
+            <div class="study-head">
+              <div>
+                <p class="kicker">Trắc nghiệm</p>
+                <h2 id="quizCounter">Câu 0/0</h2>
+              </div>
+              <button class="text-button" id="restartQuiz" type="button">Làm lại</button>
+            </div>
+            <h3 id="quizQuestion" class="question-title"></h3>
+            <div id="quizOptions" class="option-list"></div>
+            <div id="quizFeedback" class="feedback" aria-live="polite"></div>
+            <div class="study-actions bottom">
+              <button class="primary-button" id="nextQuiz" type="button">Câu tiếp</button>
+            </div>
+          </div>
+
+          <div class="study-shell panel">
+            <div class="study-head">
+              <div>
+                <p class="kicker">Câu sai/đúng</p>
+                <h2 id="tfCounter">Câu 0/0</h2>
+              </div>
+              <button class="text-button" id="restartTf" type="button">Làm lại</button>
+            </div>
+            <h3 id="tfStatement" class="question-title"></h3>
+            <div class="choice-row">
+              <button class="secondary-button" data-tf="true" type="button">Đúng</button>
+              <button class="secondary-button" data-tf="false" type="button">Sai</button>
+            </div>
+            <div id="tfFeedback" class="feedback" aria-live="polite"></div>
+            <div class="study-actions bottom">
+              <button class="primary-button" id="nextTf" type="button">Câu tiếp</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="notesView">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Ôn lại câu sai</h2>
+              <button class="text-button" id="clearMistakes" type="button">Xóa danh sách</button>
+            </div>
+            <div id="mistakeList" class="document-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Sự kiện dễ ra đề</h2>
+              <span>Ôn nhanh</span>
+            </div>
+            <div id="examFacts" class="note-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Bẫy thường gặp</h2>
+              <span>Cần phân biệt</span>
+            </div>
+            <div id="examTraps" class="note-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Mục đã đánh dấu</h2>
+              <button class="text-button" id="clearBookmarks" type="button">Xóa tất cả</button>
+            </div>
+            <div id="bookmarkList" class="document-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./content.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
